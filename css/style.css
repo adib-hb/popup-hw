@@ -1,0 +1,158 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 1170px;
+    margin: auto;
+    padding: 0 15px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+nav {
+    background-color: black;
+    padding: 15px 0;
+}
+
+nav button {
+    font-size: 25px;
+    padding: 5px 10px;
+    background: rgba(129, 129, 129, 0.5);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#actionBtn {
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    backdrop-filter: blur(3px);
+    background-color: rgba(205, 203, 203, 0.769);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.5s;
+}
+
+.sidebar.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.sidebarCnt {
+    max-width: 350px;
+    height: 100%;
+    overflow-y: auto;
+    background-color: white;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    padding: 15px;
+    transform: translateX(-100%);
+    transition: 0.45s ease-in;
+}
+
+.sidebar.open .sidebarCnt {
+    transform: translateX(0);
+}
+
+.sidebarCnt .sidebarHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebarCnt .sidebarHeader img {
+    max-width: 200px;
+}
+
+.sidebarCnt .sidebarHeader button {
+    width: 40px;
+    height: 40px;
+    background: #eee;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+.sidebarCnt .sidebarBody {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.sidebarCnt .sidebarBody a {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: black;
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-box {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 8px;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-box h2,
+.modal-box p {
+    margin-bottom: 12px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
